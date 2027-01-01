@@ -1,29 +1,158 @@
 :root {
   color-scheme: dark;
+  --fg: #fff;
+  --bg: #000;
+  --dim: #a8a8a8;
+  --line: #6a6a6a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
 }
 
 body {
-  max-width: 800px;
+  max-width: 72ch;
   margin: 0;
   padding: 16px;
-  background: #000;
-  color: #fff;
+  color: var(--fg);
   font: 14px/1.5 Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  text-shadow: 0 0 6px rgb(255 255 255 / 40%);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html::before,
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+html::before {
+  z-index: -1;
+  background: radial-gradient(ellipse at center, #171717, #000 85%);
+}
+
+body::before {
+  z-index: 1;
+  bottom: auto;
+  height: 30vh;
+  background: linear-gradient(transparent, rgb(255 255 255 / 5%) 75%, transparent);
+  animation: refresh 8s linear infinite;
+}
+
+body::after {
+  z-index: 2;
+  background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 30%) 2px 4px);
+}
+
+@keyframes refresh {
+  from { transform: translateY(-30vh); }
+  to { transform: translateY(100vh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    display: none;
+  }
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
 }
 
 img {
+  display: block;
   max-width: 100%;
   height: auto;
 }
 
-.intro {
-  display: flex;
-  gap: 24px;
-  align-items: flex-start;
+h1,
+h2,
+h3,
+h4,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
 }
 
-@media (max-width: 699px) {
-  .intro {
-    flex-direction: column;
-  }
+ul {
+  list-style: none;
+}
+
+h1 {
+  font-size: 20px;
+}
+
+header p,
+.tree p {
+  color: var(--dim);
+}
+
+header,
+section {
+  margin-top: 2em;
+}
+
+h2 {
+  margin-bottom: .5em;
+}
+
+section > p + p {
+  margin-top: 1em;
+}
+
+.tree h4 {
+  font-weight: normal;
+}
+
+.tree li {
+  position: relative;
+  padding: .5em 0 0 3ch;
+}
+
+.tree li::before,
+.tree li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  border: 0 solid var(--line);
+}
+
+.tree li::before {
+  top: 0;
+  width: 2ch;
+  height: 1.25em;
+  border-width: 0 0 1px 1px;
+}
+
+.tree li:not(:last-child)::after {
+  top: 0;
+  bottom: 0;
+  border-left-width: 1px;
+}
+
+.links li + li {
+  margin-top: .5em;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 1ch;
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.links svg {
+  fill: currentColor;
 }
