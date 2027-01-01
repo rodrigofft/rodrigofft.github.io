@@ -1,0 +1,29 @@
+:root {
+  color-scheme: dark;
+}
+
+body {
+  max-width: 800px;
+  margin: 0;
+  padding: 16px;
+  background: #000;
+  color: #fff;
+  font: 14px/1.5 Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.intro {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+@media (max-width: 699px) {
+  .intro {
+    flex-direction: column;
+  }
+}
